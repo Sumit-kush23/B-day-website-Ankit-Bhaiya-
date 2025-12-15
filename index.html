@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Surprise 🎁</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    button {
+      font-size: 24px;
+      padding: 20px 40px;
+      border: none;
+      border-radius: 15px;
+      background-color: #fff;
+      color: #ff4b6e;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    h1 {
+      font-size: 3em;
+    }
+  </style>
+</head>
+
+<body>
+<audio id="bgmusic">
+  <source src="happy-birthday.mp3" type="audio/mpeg">
+</audio>
+<div id="first">
+  <button onclick="showSurprise()">🎁 Click for Surprise 🎁</button>
+</div>
+
+<div id="surprise" class="hidden">
+  <img src="brother.jpg" style="
+  width: 220px;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+">
+  <h1>🎂 Happy Birthday Ankit Bhaiya 🎂</h1>
+  <p>You are the best brother anyone could ask for ❤️</p>
+  <p>May your life be full of success and happiness ✨</p>
+</div>
+
+<script>
+  function showSurprise() {
+  document.getElementById("first").style.display = "none";
+  document.getElementById("surprise").style.display = "block";
+  document.getElementById("bgmusic").play();
+  confetti();
+}
+
+  function confetti() {
+    for (let i = 0; i < 100; i++) {
+      let conf = document.createElement("div");
+      conf.style.position = "absolute";
+      conf.style.width = "10px";
+      conf.style.height = "10px";
+      conf.style.background = "hsl(" + Math.random()*360 + ",100%,50%)";
+      conf.style.left = Math.random()*100 + "vw";
+      conf.style.top = "-10px";
+      conf.style.animation = "fall 3s linear";
+      document.body.appendChild(conf);
+    }
+  }
+</script>
+
+<style>
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+</style>
+
+</body>
+</html>
